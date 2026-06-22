@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# O-NET AI Item Builder — Next.js
 
-## Getting Started
+ระบบสาธิตสร้างข้อสอบ O-NET ป.6 ด้วย DeepSeek สร้างด้วย Next.js App Router, TypeScript และ Tailwind CSS ข้อมูลหลักสูตรอ่านจาก `data/curriculum.json` โดยไม่ต้องใช้ MSSQL
 
-First, run the development server:
+## รันในเครื่อง
 
 ```bash
+cp .env.example .env.local
+# แก้ .env.local แล้วใส่ DeepSeek API key ใหม่
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิด http://localhost:3000 ส่วน production local ใช้ `npm run build && npm run start`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy บน Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push โฟลเดอร์นี้ขึ้น Git repository แล้ว Import โปรเจกต์ใน Vercel
+2. ถ้า Import repository หลักที่มีโปรแกรมเดิมอยู่ด้วย ให้ตั้ง Root Directory เป็น `nextjs-app`; ถ้า push โฟลเดอร์นี้แยกเป็น repository ไม่ต้องตั้ง
+3. ใน Project Settings → Environment Variables เพิ่ม `DEEPSEEK_API_KEY` ให้ครบ Production, Preview และ Development ตามที่ต้องการ
+4. Deploy — Vercel จะตรวจจับ Next.js และใช้ build command ให้อัตโนมัติ
 
-## Learn More
+ห้ามตั้งชื่อ key เป็น `NEXT_PUBLIC_*` เพราะจะถูกฝังใน JavaScript ฝั่ง browser ควรเปลี่ยน key เดิมที่เคยถูกเผยแพร่ และถ้าเปิด demo สาธารณะให้เปิด Vercel Deployment Protection/Firewall เพื่อจำกัดการใช้ API
 
-To learn more about Next.js, take a look at the following resources:
+## ตรวจสอบ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm test
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+หากต้อง rollback ให้ Promote deployment ก่อนหน้าใน Vercel กลับเป็น Production ปัจจุบัน `npm audit` รายงานช่องโหว่ระดับ moderate ใน PostCSS ที่มากับ Next.js 16.2.9 และยังไม่มี non-breaking fix; ไม่ควรใช้ `npm audit fix --force` เพราะจะ downgrade Next.js เป็นรุ่นเก่า

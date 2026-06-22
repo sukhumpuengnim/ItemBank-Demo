@@ -96,8 +96,9 @@ export function buildMessages(data: ResolvedSelection) {
 
 ตอบเป็น JSON ตามรูปแบบที่กำหนด โดย choices เรียงตรงกับ ก ข ค ง และ answer ต้องเป็น ก ข ค หรือ ง
 ถ้าคำสั่งขอรูปสี่เหลี่ยมคางหมู ให้ diagram เป็น
-{"type":"trapezoid","vertices":[{"label":"A","angle":"65°"},{"label":"B","angle":"115°"},{"label":"C","angle":"80°"},{"label":"D","angle":"?"}]}
-โดยค่ามุมต้องตรงกับโจทย์ ถ้าไม่ต้องใช้รูปให้ diagram เป็น null`;
+{"type":"trapezoid","vertices":[{"label":"A","angle":"65°"},{"label":"B","angle":"?"},{"label":"C","angle":"80°"},{"label":"D","angle":"100°"}]}
+มุมที่โจทย์ถามต้องใช้ "?" เท่านั้นและต้องมีเพียง 1 จุด ห้ามใส่ค่าคำตอบลงในรูป ค่ามุมอื่นต้องตรงกับโจทย์
+ถ้าไม่ต้องใช้รูปให้ diagram เป็น null`;
   return [{ role: "system", content: system }, { role: "user", content: user }];
 }
 
@@ -134,6 +135,9 @@ export function parseQuestionContent(raw: string): ExamQuestion {
       ) {
         throw new Error("DeepSeek ส่งข้อมูลรูปประกอบไม่ถูกต้อง");
       }
+    }
+    if (diagram.vertices.filter((vertex) => vertex.angle.trim() === "?").length !== 1) {
+      throw new Error("DeepSeek ส่งข้อมูลรูปประกอบไม่ถูกต้อง");
     }
   }
   return value as ExamQuestion;
