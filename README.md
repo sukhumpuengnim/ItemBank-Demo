@@ -11,7 +11,16 @@ npm install
 npm run dev
 ```
 
-เปิด http://localhost:3000 ส่วน production local ใช้ `npm run build && npm run start`
+เปิด URL ที่ Next.js แจ้งใน terminal (ปกติคือ http://localhost:3000; ถ้า port ถูกใช้งานจะเป็น 3001) ส่วน production local ใช้ `npm run build && npm run start`
+
+## โครงสร้างหลัก
+
+- `app/` — หน้า App Router และ Route Handler สำหรับ DeepSeek
+- `components/` — แบบฟอร์ม ผลลัพธ์ข้อสอบ และรูป SVG
+- `data/curriculum.json` — ข้อมูลสาระ มาตรฐาน และตัวชี้วัดแบบต่อเนื่อง
+- `lib/exam.ts` — validation, prompt และ type ของข้อสอบ
+
+บริบทและข้อตกลงทางเทคนิคอยู่ใน [CONTEXT.md](./CONTEXT.md)
 
 ## Deploy บน Vercel
 
