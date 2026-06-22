@@ -1,0 +1,16 @@
+› จะ start, restart โปรแกรมยังไง
+
+
+• เปิด Terminal แล้วใช้คำสั่ง:
+
+  cd /home/tong/JOB-Project/NEW-ItemBank-Demo/python-app
+  export DEEPSEEK_API_KEY='ใส่_API_KEY_ใหม่'
+  python3 server.py
+
+  เข้าใช้งานที่ http://127.0.0.1:8000
+
+  Restart: กด Ctrl+C แล้วรัน:
+
+  python3 server.py
+
+  ควรใช้ API Key ใหม่ เพราะ Key เดิมถูกเปิดเผยในบทสนทนาแล้ว.

@@ -1,43 +1,34 @@
-# O-NET AI Item Builder — Next.js
+# ItemBank Demo
 
-ระบบสาธิตสร้างข้อสอบ O-NET ป.6 ด้วย DeepSeek สร้างด้วย Next.js App Router, TypeScript และ Tailwind CSS ข้อมูลหลักสูตรอ่านจาก `data/curriculum.json` โดยไม่ต้องใช้ MSSQL
+ระบบสาธิตสร้างข้อสอบ O-NET ป.6 ด้วย DeepSeek มีทั้ง Next.js version สำหรับ deploy บน Vercel และ Python version เดิมสำหรับทดสอบในเครื่อง
 
-## รันในเครื่อง
+## Applications
+
+- [`nextjs-app/`](./nextjs-app) — Next.js, TypeScript, Tailwind CSS; ใช้เป็นรุ่นหลักและ deploy บน Vercel
+- [`python-app/`](./python-app) — Python standard library + HTML/Tailwind/JavaScript version เดิม
+
+## Run Next.js
 
 ```bash
+cd nextjs-app
 cp .env.example .env.local
-# แก้ .env.local แล้วใส่ DeepSeek API key ใหม่
+# ใส่ DEEPSEEK_API_KEY ใน .env.local
 npm install
 npm run dev
 ```
 
-เปิด URL ที่ Next.js แจ้งใน terminal (ปกติคือ http://localhost:3000; ถ้า port ถูกใช้งานจะเป็น 3001) ส่วน production local ใช้ `npm run build && npm run start`
-
-## โครงสร้างหลัก
-
-- `app/` — หน้า App Router และ Route Handler สำหรับ DeepSeek
-- `components/` — แบบฟอร์ม ผลลัพธ์ข้อสอบ และรูป SVG
-- `data/curriculum.json` — ข้อมูลสาระ มาตรฐาน และตัวชี้วัดแบบต่อเนื่อง
-- `lib/exam.ts` — validation, prompt และ type ของข้อสอบ
-
-บริบทและข้อตกลงทางเทคนิคอยู่ใน [CONTEXT.md](./CONTEXT.md)
-
-## Deploy บน Vercel
-
-1. Push โฟลเดอร์นี้ขึ้น Git repository แล้ว Import โปรเจกต์ใน Vercel
-2. ถ้า Import repository หลักที่มีโปรแกรมเดิมอยู่ด้วย ให้ตั้ง Root Directory เป็น `nextjs-app`; ถ้า push โฟลเดอร์นี้แยกเป็น repository ไม่ต้องตั้ง
-3. ใน Project Settings → Environment Variables เพิ่ม `DEEPSEEK_API_KEY` ให้ครบ Production, Preview และ Development ตามที่ต้องการ
-4. Deploy — Vercel จะตรวจจับ Next.js และใช้ build command ให้อัตโนมัติ
-
-ห้ามตั้งชื่อ key เป็น `NEXT_PUBLIC_*` เพราะจะถูกฝังใน JavaScript ฝั่ง browser ควรเปลี่ยน key เดิมที่เคยถูกเผยแพร่ และถ้าเปิด demo สาธารณะให้เปิด Vercel Deployment Protection/Firewall เพื่อจำกัดการใช้ API
-
-## ตรวจสอบ
+## Run Python
 
 ```bash
-npm test
-npm run lint
-npx tsc --noEmit
-npm run build
+cd python-app
+export DEEPSEEK_API_KEY='your_new_key'
+python3 server.py
 ```
 
-หากต้อง rollback ให้ Promote deployment ก่อนหน้าใน Vercel กลับเป็น Production ปัจจุบัน `npm audit` รายงานช่องโหว่ระดับ moderate ใน PostCSS ที่มากับ Next.js 16.2.9 และยังไม่มี non-breaking fix; ไม่ควรใช้ `npm audit fix --force` เพราะจะ downgrade Next.js เป็นรุ่นเก่า
+เปิด http://127.0.0.1:8000 และรัน test ด้วย `python3 -m unittest test_server.py`
+
+## Vercel
+
+Import repository นี้แล้วตั้ง Root Directory เป็น `nextjs-app` จากนั้นเพิ่ม `DEEPSEEK_API_KEY` ใน Vercel Environment Variables
+
+ห้าม commit API key หรือตั้งชื่อเป็น `NEXT_PUBLIC_*`

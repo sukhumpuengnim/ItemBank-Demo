@@ -1,0 +1,6 @@
+• cd /home/tong/JOB-Project/NEW-ItemBank-Demo/nextjs-app
+  cp .env.example .env.local   # ทำครั้งแรก แล้วใส่ DEEPSEEK_API_KEY ในไฟล์นี้
+  npm install
+  npm run dev
+
+  เปิด http://localhost:3000 — หยุดด้วย Ctrl+C และ restart ด้วย npm run dev อีกครั้ง
